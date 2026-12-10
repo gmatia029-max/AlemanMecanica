@@ -1,0 +1,27 @@
+ACTUALIZACIÓN DE LA WEB · Aleman Mecánica Integral · diciembre 2026
+
+QUÉ TRAE
+- Sección "¿Qué le pasa a mi auto?": el cliente elige el síntoma, ve las causas comunes y consulta por WhatsApp o pide turno.
+- Sección "Videos": los 20 videos de soluciones, con reproductor.
+- Manual 3D de la Kangoo dentro de la página de inicio.
+- Manual del tren trasero: página nueva + PDF para descargar.
+- Reseñas: botón para dejar y ver reseñas en Google (y lugar para poner las reales).
+- Calculadora de service: ahora agenda el recordatorio en el celular del cliente o le pide el aviso por WhatsApp.
+- Servicios en mosaico, cinta animada de servicios, globito de WhatsApp.
+- Página más rápida: las fotos salieron del archivo (carpeta img) y hay un video de portada liviano para celulares.
+
+CÓMO SUBIRLO A GITHUB (igual que las veces anteriores)
+1. Descomprimí este zip en una carpeta.
+2. Entrá a github.com/gmatia029-max/AlemanMecanica → "Add file" → "Upload files".
+3. Arrastrá TODO lo de la carpeta, incluidas las carpetas "img" y "videos" (se arrastran enteras).
+   No hace falta subir este LEEME.
+4. Abajo elegí "Commit directly to the main branch" y tocá "Commit changes".
+5. Esperá 1 o 2 minutos y recargá alemanmecanicaintegral.com.ar
+
+PARA AGREGAR TUS RESEÑAS REALES
+En index.html, buscá "resenas: []" (está en la parte de CONFIGURACIÓN) y copiá las reseñas así:
+  resenas: [
+    {nombre:'Carlos', estrellas:5, texto:'Excelente atención, me explicaron todo.'},
+    {nombre:'María', estrellas:5, texto:'Muy prolijos y cumplieron con el presupuesto.'}
+  ],
+(O mandámelas y te lo dejo listo.)

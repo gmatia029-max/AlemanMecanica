@@ -28,6 +28,14 @@ button{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+<style>
+html.embed .top,html.embed .side,html.embed .bar{display:none!important}
+html.embed .wrap{grid-template-columns:1fr!important;height:100vh!important;min-height:0!important}
+html.embed .view{height:100vh!important;min-height:0!important}
+.emb-go{display:none}
+html.embed .emb-go{display:inline-flex;position:absolute;right:12px;bottom:12px;z-index:5;align-items:center;gap:8px;background:#B71617;color:#fff;font:800 13px/1 Montserrat,Arial,sans-serif;padding:11px 14px;border-radius:6px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+</style>
 <style>
 .top{display:flex;align-items:center;gap:18px;padding:12px max(3vw,16px);border-bottom:3px solid var(--rojo);background:#191817}
 .top img{height:32px;width:auto;display:block}
@@ -64,7 +72,7 @@ button{font:inherit;color:inherit}
 </style>
 <main class="wrap">
 <section class="view" id="view" aria-label="Modelo 3D del tren delantero de la Renault Kangoo">
-  <div class="load" id="load">Cargando el modelo 3D…</div>
+  <a class="emb-go" href="manual-3d.html" target="_top">Abrir en pantalla completa ›</a><div class="load" id="load">Cargando el modelo 3D…</div>
   <div class="hint">Arrastrá para girar · rueda o pellizco para acercar · tocá una pieza</div>
   <div class="lbls" id="lbls"></div>
   <div class="tag" id="tag"></div>
@@ -165,7 +173,7 @@ const scene=new THREE.Scene();
 if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture}
 const cam=new THREE.PerspectiveCamera(34,1,.05,50);
 const ctl=new THREE.OrbitControls(cam,renderer.domElement);
-ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=.7;ctl.maxDistance=5;ctl.maxPolarAngle=Math.PI*.53;ctl.enablePan=false;
+if(document.documentElement.classList.contains('embed')){ctl.autoRotate=true;ctl.autoRotateSpeed=1.1;renderer.domElement.addEventListener('pointerdown',()=>{ctl.autoRotate=false},{once:true})}ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=.7;ctl.maxDistance=5;ctl.maxPolarAngle=Math.PI*.53;ctl.enablePan=false;
 scene.add(new THREE.HemisphereLight(0xfff1e0,0x1a1716,.35));
 const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(2.4,3.6,2.2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.radius=4;
 Object.assign(key.shadow.camera,{left:-1.4,right:1.4,top:1.4,bottom:-1.4,near:.5,far:9});scene.add(key);
