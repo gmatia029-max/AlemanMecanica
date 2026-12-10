@@ -470,6 +470,18 @@ header nav a.nav-manual:hover{color:#fff!important}
 .res-cta::after{content:"";position:absolute;right:-60px;top:0;bottom:0;width:120px;background:var(--rojo);transform:skewX(-20deg)}
 .res-cta h3{font-size:22px;font-weight:900;margin-bottom:4px}.res-cta p{color:#BDBCBD}.res-cta .est{color:#E8A317;font-size:20px;margin-bottom:6px}
 .res-cta .acc{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1;margin-right:70px}
+/* marcas que atendemos */
+.marcas{background:#fff;padding:54px 0 58px;border-top:1px solid var(--g300);border-bottom:1px solid var(--g300)}
+.marcas .tit{text-align:center;font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--rojo);margin-bottom:22px}
+.marcas-viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marcas-pista{display:inline-flex;align-items:center;gap:18px;animation:cinta 45s linear infinite;padding:6px 0}
+.marcas-viewport:hover .marcas-pista{animation-play-state:paused}
+.marca{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;min-width:150px;min-height:74px;padding:12px 26px;border:1.5px solid var(--g300);border-radius:10px;background:var(--taller);color:var(--g700);font-weight:900;font-size:19px;letter-spacing:1.5px;text-transform:uppercase;transition:color .25s,border-color .25s,background .25s,transform .25s}
+.marca:hover{color:var(--carbon);border-color:var(--carbon);background:#fff;transform:translateY(-3px)}
+.marca img{height:52px;max-width:110px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .25s,opacity .25s}.marca:hover img{filter:none;opacity:1}
+.marcas .nota{text-align:center;color:var(--g500);font-size:13.5px;margin-top:18px}
+@media(max-width:600px){.marca{min-width:120px;min-height:62px;font-size:16px;padding:10px 18px}.marca img{height:42px}}
+@media (prefers-reduced-motion:reduce){.marcas-pista{animation:none;flex-wrap:wrap;justify-content:center;display:flex}}
 /* bento de servicios */
 @media(min-width:1001px){
  .servicios{grid-template-columns:repeat(4,1fr);grid-auto-flow:dense}
@@ -830,6 +842,13 @@ header nav a.nav-manual:hover{color:#fff!important}
 </section>
 
 
+<!-- MARCAS QUE ATENDEMOS -->
+<section class="marcas" id="marcas" aria-label="Marcas que atendemos">
+  <div class="tit">Marcas que atendemos en el taller</div>
+  <div class="marcas-viewport"><div class="marcas-pista" id="marcasPista"></div></div>
+  <p class="nota">Y todas las demás: mecánica multimarca, autos y utilitarios nacionales e importados.</p>
+</section>
+
 <!-- VIDEOS -->
 <section class="gris" id="videos">
   <div class="cont">
@@ -1087,6 +1106,10 @@ var CONFIG = {
   resenas: [],
   linkResena: '',        // link "Pedir reseñas" de tu Perfil de Empresa de Google (g.page/r/...). Si queda vacío, abre tu taller en Google Maps.
   linkVerResenas: '',
+  /* MARCAS QUE ATENDEMOS (salen de tu base de vehículos). El logo va arriba del nombre: subí el logo OFICIAL de cada marca
+     a la carpeta img/marcas con el nombre en minúsculas y sin acentos (renault.png, volkswagen.png, peugeot.png, citroen.png...).
+     Si falta el archivo, se muestra solo el nombre. */
+  marcas: [{nombre:'Renault'},{nombre:'Volkswagen'},{nombre:'Peugeot'},{nombre:'Fiat'},{nombre:'Ford'},{nombre:'Toyota'},{nombre:'Citroën'},{nombre:'Chevrolet'},{nombre:'Jeep'},{nombre:'Audi'}],
   /* Mosaico "Nuestro taller". forma: '' normal, 'alto' (2 filas) o 'ancho' (2 columnas) */
   taller: [
     {clave:'g_mecanico', foto:FOTOS.g_mecanico, forma:'alto',  titulo:'Manos a la obra', texto:'Herramientas a mano al lado de cada auto.'},
@@ -1369,7 +1392,10 @@ function avisoWhatsApp(){if(!proxServ)return;var f=proxServ.toLocaleDateString('
 function cerrarBur(){$('waBur').classList.remove('ver');try{sessionStorage.setItem('waBur','1');}catch(e){}}
 setTimeout(function(){var vis=false;try{vis=sessionStorage.getItem('waBur')==='1';}catch(e){}if(!vis&&!$('vModal').classList.contains('ver'))$('waBur').classList.add('ver');},9000);
 
-renderVideos();renderAsis();renderResenas();
+function marcaArchivo(n){return String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-');}
+function renderMarcas(){var p=$('marcasPista');if(!p)return;var m=(CONFIG.marcas||[]).map(function(x){return '<div class="marca" title="'+esc(x.nombre)+'">'+'<img src="'+esc(x.logo||('img/marcas/'+marcaArchivo(x.nombre)+'.png'))+'" alt="" loading="lazy" onerror="this.remove()"><span>'+esc(x.nombre)+'</span></div>';}).join('');
+  p.innerHTML=m+'<span aria-hidden="true" style="display:contents">'+m+'</span>';}
+renderVideos();renderAsis();renderResenas();renderMarcas();
 /* aparición escalonada en grillas */
 document.querySelectorAll('.servicios,.vgrid,.pasos,.resenas,.mosaico').forEach(function(g){var k=0;Array.prototype.forEach.call(g.children,function(c){if(c.classList.contains('rev')){c.style.transitionDelay=(Math.min(k,6)*70)+'ms';k++;}});});
 
