@@ -1,0 +1,9 @@
+LOGOS DE LAS MARCAS
+Guardá acá el logo OFICIAL de cada marca, en PNG con fondo transparente, con estos nombres exactos:
+
+  renault.png   volkswagen.png   peugeot.png   fiat.png   ford.png
+  toyota.png    citroen.png      chevrolet.png jeep.png   audi.png
+
+La página los pone sola arriba del nombre de cada marca. Si falta alguno, esa marca se ve solo con el nombre.
+Dónde conseguirlos: en la sección de prensa ("media" o "press") de la web oficial de cada marca,
+o pedíselos a tu concesionario o distribuidor. Usá solo logos que tengas permiso para usar.
